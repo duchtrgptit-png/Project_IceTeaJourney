@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Admin - Quản lý vé máy bay</title>
+
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <h1>Admin</h1>
+
+    <br />
+
+    <ul>
+
+      <li onclick="showSection('userSection')">
+        Quản lý tài khoản
+      </li>
+
+      <li onclick="showSection('airlineSection')">
+        Quản lý hãng bay
+      </li>
+
+      <li onclick="showSection('airportSection')">
+        Quản lý sân bay
+      </li>
+
+      <li onclick="showSection('flightSection')">
+        Quản lý chuyến bay
+      </li>
+      <li onclick="showSection('passengerSection')">
+        Quản lý hành khách
+      </li>
+
+      <li onclick="showSection('ticketSection')">
+        Quản lý vé
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- HEADER -->
+
+    <div class="top-header">
+
+      <div class="right-header">
+
+        <div class="user">
+
+          <img
+            src="https://i.pinimg.com/736x/9c/1c/13/9c1c132695bcf3bea4ef4f353bb0b755.jpg"
+          />
+
+          <span>Admin</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+      <button onclick="logout()">
+        Đăng xuất
+      </button>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- USER SECTION -->
+    <!-- ===================== -->
+
+    <div id="userSection" style="display:block;">
+
+      <h2>Danh sách người dùng</h2>
+
+      <div>
+
+        <input
+          type="text"
+          id="userSearch"
+          class="search"
+          placeholder="Search..."
+        />
+
+        <button
+          class="addBtn"
+          onclick="openUserForm()">
+
+          + Thêm người dùng
+
+        </button>
+
+      </div>
+
+      <table id="userTable">
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+
+            <th>Username</th>
+
+            <th>Email</th>
+
+            <th>Vai trò</th>
+
+            <th>Hành động</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- AIRLINE SECTION -->
+    <!-- ===================== -->
+
+    <div id="airlineSection" style="display:none;">
+
+      <h2>Danh sách hãng bay</h2>
+
+      <div>
+
+        <input
+          type="text"
+          id="airlineSearch"
+          class="search"
+          placeholder="Search..."
+        />
+
+        <button
+          class="addBtn"
+          onclick="openAirlineForm()">
+
+          + Thêm hãng bay
+
+        </button>
+
+      </div>
+
+      <table id="airlineTable">
+
+        <thead>
+
+          <tr>
+
+            <th>Mã hãng</th>
+
+            <th>Tên hãng</th>
+
+            <th>Hành động</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- AIRPORT SECTION -->
+    <!-- ===================== -->
+
+    <div id="airportSection" style="display:none;">
+
+      <h2>Danh sách sân bay</h2>
+
+      <div>
+
+        <input
+          type="text"
+          id="airportSearch"
+          class="search"
+          placeholder="Search..."
+        />
+
+        <button
+          class="addBtn"
+          onclick="openAirportForm()">
+
+          + Thêm sân bay
+
+        </button>
+
+      </div>
+
+      <table id="airportTable">
+
+        <thead>
+
+          <tr>
+
+            <th>Mã sân bay</th>
+
+            <th>Tên sân bay</th>
+
+            <th>Thành phố</th>
+
+            <th>Hành động</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- FLIGHT SECTION -->
+    <!-- ===================== -->
+
+    <div id="flightSection" style="display:none;">
+
+      <h2>Danh sách chuyến bay</h2>
+
+      <div>
+
+        <input
+          type="text"
+          id="flightSearch"
+          class="search"
+          placeholder="Search..."
+        />
+
+        <button
+          class="addBtn"
+          onclick="openFlightForm()">
+
+          + Thêm chuyến bay
+
+        </button>
+
+      </div>
+
+      <table id="flightTable">
+
+        <thead>
+
+          <tr>
+
+            <th>Mã chuyến bay</th>
+
+            <th>Hãng bay</th>
+
+            <th>Sân bay đi</th>
+
+            <th>Sân bay đến</th>
+
+            <th>Giờ khởi hành</th>
+
+            <th>Số ghế còn lại</th>
+
+            <th>Hành động</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+      </table>
+
+    </div>
+    <div id="passengerSection" style="display:none;">
+
+      <h2>Danh sách hành khách</h2>
+
+      <div>
+        <input id="passengerSearch" type="text" class="search" placeholder="Search..." oninput="liveSearch('passengerTable', this.value)">
+        <button class="addBtn" onclick="openPassengerForm()">+ Thêm hành khách</button>
+      </div>
+
+      <table id="passengerTable">
+        <thead>
+          <tr>
+            <th>Mã KH</th>
+            <th>Họ tên</th>
+            <th>Giới tính</th>
+            <th>SĐT</th>
+            <th>CCCD/Hộ chiếu</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+
+    <div id="ticketSection" style="display:none;">
+
+      <h2>Danh sách vé</h2>
+
+      <div>
+        <input id="ticketSearch" type="text" class="search" placeholder="Search..." oninput="liveSearch('ticketTable', this.value)">
+        <button class="addBtn" onclick="openTicketForm()">+ Thêm vé</button>
+      </div>
+
+      <table id="ticketTable">
+        <thead>
+          <tr>
+            <th>Mã Đặt vé</th>
+            <th>ID_User</th>
+            <th>Mã hành khách</th>
+            <th>Mã chuyến bay</th>
+            <th>Hạng vé</th>
+            <th>Số ghế</th>
+            <th>Ngày đặt</th>
+            <th>Trạng Thái</th>
+            <th>hành động</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- USER FORM -->
+    <!-- ===================== -->
+
+    <div id="userform" class="modal">
+
+      <div class="modal-content">
+
+        <h3>Người dùng</h3>
+
+        <input
+          type="text"
+          id="userName"
+          placeholder="Username"
+        />
+
+        <input
+          type="email"
+          id="userEmail"
+          placeholder="Email"
+        />
+
+        <input
+          type="password"
+          id="userPassword"
+          placeholder="Mật khẩu"
+        />
+
+        <input
+          type="text"
+          id="userRole"
+          placeholder="Vai trò"
+        />
+
+        <button onclick="saveUser()">
+
+          Lưu
+
+        </button>
+
+        <button onclick="closeUserForm()">
+
+          Hủy
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- AIRLINE FORM -->
+    <!-- ===================== -->
+
+    <div id="airlineform" class="modal">
+
+      <div class="modal-content">
+
+        <h3>Hãng bay</h3>
+
+        <input
+          type="text"
+          id="airlineId"
+          placeholder="Mã hãng"
+        />
+
+        <input
+          type="text"
+          id="airlineName"
+          placeholder="Tên hãng"
+        />
+
+        <button onclick="saveAirline()">
+
+          Lưu
+
+        </button>
+
+        <button onclick="closeAirlineForm()">
+
+          Hủy
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- AIRPORT FORM -->
+    <!-- ===================== -->
+
+    <div id="airportform" class="modal">
+
+      <div class="modal-content">
+
+        <h3>Sân bay</h3>
+
+        <input
+          type="text"
+          id="airportId"
+          placeholder="Mã sân bay"
+        />
+
+        <input
+          type="text"
+          id="airportName"
+          placeholder="Tên sân bay"
+        />
+
+        <input
+          type="text"
+          id="airportCity"
+          placeholder="Thành phố"
+        />
+
+        <button onclick="saveAirport()">
+
+          Lưu
+
+        </button>
+
+        <button onclick="closeAirportForm()">
+
+          Hủy
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- FLIGHT FORM -->
+    <!-- ===================== -->
+
+    <div id="flightform" class="modal">
+
+      <div class="modal-content">
+
+        <h3>Chuyến bay</h3>
+
+        <input
+          type="text"
+          id="flightId"
+          placeholder="Mã chuyến bay"
+        />
+
+        <!-- HÃNG BAY -->
+
+        <input
+          type="text"
+          id="flightArilines"
+          placeholder="Hãng bay"
+        />
+
+        <!-- SÂN BAY ĐI -->
+
+        <input
+          type="text"
+          id="flightFrom"
+          placeholder="Sân bay đi"
+        />
+
+        <!-- SÂN BAY ĐẾN -->
+
+        <input
+          type="text"
+          id="flightTo"
+          placeholder="Sân bay đến"
+        />
+
+        <!-- GIỜ -->
+
+        <input
+          type="time"
+          id="flightTime"
+        />
+
+        <!-- GHẾ -->
+
+        <input
+          type="number"
+          id="flightSeat"
+          placeholder="Số Lượng Ghế"
+        />
+
+        <button onclick="saveFlight()">
+
+          Lưu
+
+        </button>
+
+        <button onclick="closeFlightForm()">
+
+          Hủy
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="passengerform" class="modal">
+      <div class="modal-content">
+
+          <h3>Thêm hành khách</h3>
+
+          <input id="p_id" placeholder="Mã hành khách">
+          <input id="p_name" placeholder="Họ tên">
+          <input id="p_gender" placeholder="Giới tính">
+          <input id="p_phone" placeholder="SĐT">
+          <input id="p_passport" placeholder="Hộ chiếu">
+
+          <div class="modal-actions">
+              <button onclick="addPassenger()">Lưu</button>
+              <button onclick="closePassengerForm()">Đóng</button>
+          </div>
+
+      </div>
+  </div>
+<div id="ticketform" class="modal">
+    <div class="modal-content">
+
+        <h3>Thêm vé</h3>
+
+        <input id="t_id" placeholder="Mã đặt vé">
+
+        <input id="t_user" placeholder="ID User">
+
+        <input id="t_passenger" placeholder="Mã hành khách">
+
+        <input id="t_flight" placeholder="Mã chuyến bay">
+
+        <input id="t_seat" placeholder="Số ghế">
+
+        <select id="t_class">
+
+            <option value="PhoThong">
+                Phổ thông
+            </option>
+
+            <option value="ThuongGia">
+                Thương gia
+            </option>
+
+        </select>
+
+        <div class="modal-actions">
+            <button onclick="addTicket()">Lưu</button>
+            <button onclick="closeTicketForm()">Đóng</button>
+        </div>
+
+    </div>
+</div>
+
+  <!-- ================= EDIT MODAL ================= -->
+<div id="editModal" class="modal" style="display:none;">
+  <div class="modal-content">
+
+    <h3>Sửa dữ liệu</h3>
+
+    <input type="hidden" id="editType">
+    <input type="hidden" id="editId">
+
+    <div id="editFields"></div>
+
+    <button onclick="handleUpdate()">Cập nhật</button>
+    <button onclick="closeEdit()">Hủy</button>
+
+  </div>
+</div>
+
+  <script src="admin.js"></script>
+
+</body>
+</html>

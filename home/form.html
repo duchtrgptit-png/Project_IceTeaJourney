@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặt vé máy bay - Thông tin hành khách</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="form.css" />
+  </head>
+  <body>
+    <main class="page">
+      <nav class="stepper" aria-label="Tiến trình đặt vé">
+        <div class="step is-active" data-step-indicator="1">
+          <span class="step-circle">1</span>
+          <span class="step-label">Thông tin liên hệ</span>
+        </div>
+        <span class="step-line" aria-hidden="true"></span>
+        <div class="step" data-step-indicator="2">
+          <span class="step-circle">2</span>
+          <span class="step-label">Thông tin hành khách</span>
+        </div>
+        <span class="step-line" aria-hidden="true"></span>
+        <div class="step" data-step-indicator="3">
+          <span class="step-circle">3</span>
+          <span class="step-label">Xem lại &amp; Đặt vé</span>
+        </div>
+      </nav>
+
+      <section class="step-panel" data-step="1">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Thông tin liên hệ (Để nhận Vé điện tử/Voucher)</h2>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label for="fullName">Họ và tên <span class="req">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                class="input"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="phone">Số điện thoại <span class="req">*</span></label>
+                <div class="phone-row">
+                  <span class="phone-prefix">VN&nbsp;&nbsp;+84</span>
+                  <input
+                    type="tel"
+                    id="phone"
+                    class="input"
+                    inputmode="numeric"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  class="input"
+                  autocomplete="email"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header passengers-header">
+            <h2 class="card-title">
+              <svg
+                class="icon-users"
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-8 1a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.7 0-6 1.34-6 4v2h7v-2a4.6 4.6 0 0 1 1.5-3.32A9.6 9.6 0 0 0 8 14Zm8 0c-2.7 0-8 1.34-8 4v2h16v-2c0-2.66-5.3-4-8-4Z"
+                  fill="currentColor"
+                />
+              </svg>
+              Hành khách
+            </h2>
+            <span class="passengers-summary" data-pax-summary>1 Hành khách</span>
+          </div>
+          <div class="card-body">
+            <div class="pax-row">
+              <div class="pax-info">
+                <p class="pax-name">Hành khách</p>
+              </div>
+              <div class="counter" data-counter="adult">
+                <button
+                  type="button"
+                  class="counter-btn minus"
+                  aria-label="Giảm số hành khách"
+                >
+                  &minus;
+                </button>
+                <span class="counter-value" data-count>1</span>
+                <button
+                  type="button"
+                  class="counter-btn plus"
+                  aria-label="Tăng số hành khách"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions actions-end">
+          <button type="button" class="btn btn-primary" data-next>
+            Tiếp tục <span class="arrow">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel is-hidden" data-step="2">
+        <h1 class="page-title">Thông tin chi tiết hành khách</h1>
+        <div data-traveler-list></div>
+
+        <div class="actions actions-between">
+          <button type="button" class="btn btn-ghost" data-prev>
+            <span class="arrow">&larr;</span> Quay lại
+          </button>
+          <button type="button" class="btn btn-primary" data-next>
+            Tiếp tục <span class="arrow">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel is-hidden" data-step="3">
+        <h1 class="page-title">Xem lại &amp; Đặt vé</h1>
+
+        <div class="card">
+          <div class="card-body" data-review-pax></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Chi tiết giá vé</h2>
+          </div>
+          <div class="card-body" data-price-details>
+            </div>
+        </div>
+
+        <div class="card confirm-card">
+          <label class="confirm">
+            <input type="checkbox" id="agree" />
+            <span
+              >Tôi xác nhận thông tin hành khách phía trên là chính xác và đồng
+              ý với điều khoản đặt vé.</span
+            >
+          </label>
+          <button
+            type="button"
+            class="btn btn-primary btn-book"
+            data-book
+            disabled
+          >
+            Đặt vé <span class="arrow">&rarr;</span>
+          </button>
+        </div>
+
+        <div class="actions actions-start">
+          <button type="button" class="btn btn-ghost" data-prev>
+            <span class="arrow">&larr;</span> Quay lại
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel is-hidden confirmation" data-step="done">
+        <div class="confirm-box">
+          <div class="confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36">
+              <path
+                d="M20 6 9 17l-5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h2 class="confirm-title">Đặt vé thành công</h2>
+          <p class="confirm-text">
+            Vé điện tử của bạn đã được gửi đến địa chỉ email
+            <strong data-confirm-email>email của bạn</strong>.
+          </p>
+          <button type="button" class="btn btn-primary btn-block" data-restart>
+            Thực hiện giao dịch khác
+          </button>
+        </div>
+      </section>
+
+      <footer class="page-footer" data-footer>
+        1 hành khách
+      </footer>
+    </main>
+
+    <script src="form.js"></script>
+  </body>
+</html>
