@@ -310,7 +310,6 @@ function setupSearch(inputId, tableId){
     });
 }
 
-
 /* =========================
    FORM OPEN/CLOSE
 ========================= */
@@ -337,7 +336,6 @@ function closePassengerForm(){ toggle("passengerform",false); }
 function openTicketForm(){ toggle("ticketform",true); }
 function closeTicketForm(){ toggle("ticketform",false); }
 
-
 function addPassenger(){
 
     fetch("/Project_Database/backend/savePassenger.php", {
@@ -360,7 +358,6 @@ function addPassenger(){
         }
     });
 }
-
 function addTicket(){
 
     fetch("/Project_Database/backend/saveTicket.php", {
@@ -385,7 +382,6 @@ function addTicket(){
         }
     });
 }
-
 
 function updateUser(){
 
@@ -420,7 +416,6 @@ function updateUser(){
     });
 }
 
-
 function updateAirline(){
 
     const id = $("editId").value;
@@ -451,7 +446,6 @@ function updateAirline(){
         }
     });
 }
-
 
 function updateAirport(){
 
@@ -484,7 +478,6 @@ function updateAirport(){
         }
     });
 }
-
 
 function updateFlight(){
 
@@ -520,9 +513,6 @@ function updateFlight(){
         }
     });
 }
-
-
-
 
 /* =========================
    SAVE USER
@@ -679,7 +669,6 @@ loadAirports();
 loadFlights();
 loadPassengers();
 loadTickets();
-
 /* SEARCH INIT */
 setupSearch("userSearch","userTable");
 setupSearch("airlineSearch","airlineTable");
